@@ -1,0 +1,2449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#020617" />
+    <title>DB 360 — Creator Plan Portal (₹299)</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #f7faff;
+        --bg-end: #eef4fc;
+        --ink: #0f172a;
+        --ink-soft: #334155;
+        --muted: #475569;
+        --subtle: #64748b;
+        --black: #020617;
+        --blue-deep: #172554;
+        --blue-royal: #1e3a8a;
+        --blue: #1d4ed8;
+        --sky: #0284c7;
+        --sky-bright: #38bdf8;
+        --emerald: #047857;
+        --emerald-bg: #ecfdf5;
+        --emerald-border: #a7f3d0;
+        --red: #b91c1c;
+        --red-bg: #fef2f2;
+        --line: #dbeafe;
+        --line-soft: rgba(15, 23, 42, 0.09);
+        --shadow-sm: 0 8px 22px -10px rgba(15, 23, 42, 0.08);
+        --shadow-md: 0 16px 36px -14px rgba(15, 23, 42, 0.14);
+        --shadow-dark: 0 22px 45px -16px rgba(2, 6, 23, 0.42);
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 52%, var(--bg-end) 100%);
+        min-height: 100vh;
+        line-height: 1.58;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      /* ===== RAMMS SIGNATURE CARDS ===== */
+      .titanium-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f6faff 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-sm), inset 0 1px 0 #ffffff;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .titanium-card:hover {
+        border-color: #93c5fd;
+      }
+
+      .command-card {
+        background: linear-gradient(145deg, #000000 0%, #020617 48%, #172554 100%);
+        color: #ffffff;
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        box-shadow: var(--shadow-dark);
+      }
+
+      /* ===== TOP DARK STATUS BAR ===== */
+      .status-bar {
+        background: linear-gradient(90deg, #000000 0%, #020617 50%, #172554 100%);
+        border-bottom: 1px solid rgba(30, 58, 138, 0.55);
+        color: #e2e8f0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 8px 0;
+      }
+
+      .status-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        flex-wrap: wrap;
+      }
+
+      .status-left,
+      .status-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--sky-bright);
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+        flex-shrink: 0;
+      }
+
+      .status-sky {
+        color: var(--sky-bright);
+      }
+
+      .status-sep {
+        color: #475569;
+      }
+
+      /* ===== STICKY HEADER ===== */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.08);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 70px;
+        padding: 10px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        background: none;
+        border: none;
+        text-align: left;
+      }
+
+      .brand-title {
+        display: block;
+        font-size: 1.08rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: var(--black);
+        line-height: 1.1;
+      }
+
+      .brand-sub {
+        display: block;
+        font-size: 0.66rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--blue);
+        margin-top: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 0.8rem;
+        font-weight: 700;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .nav-tab:hover {
+        background: #eff6ff;
+        color: var(--blue-royal);
+      }
+
+      .nav-tab.active {
+        background: linear-gradient(90deg, #000000 0%, #1e3a8a 100%);
+        color: #ffffff;
+        box-shadow: 0 6px 16px -6px rgba(2, 6, 23, 0.45);
+      }
+
+      .nav-tab-badge {
+        font-size: 0.62rem;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .badge-live-sm {
+        background: #dcfce7;
+        color: #065f46;
+      }
+
+      .nav-tab.active .badge-live-sm {
+        background: rgba(56, 189, 248, 0.25);
+        color: #bae6fd;
+      }
+
+      .badge-soon-sm {
+        background: #f1f5f9;
+        color: #64748b;
+      }
+
+      .nav-tab.active .badge-soon-sm {
+        background: rgba(255, 255, 255, 0.16);
+        color: #e2e8f0;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: var(--black);
+        font-size: 1.15rem;
+        font-weight: 700;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Mobile Quick Tabs Bar */
+      .mobile-tab-strip {
+        display: none;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 0 16px 11px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .mobile-tab-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-drawer {
+        border-top: 1px solid var(--line);
+        background: #ffffff;
+        padding: 14px 16px 18px;
+        max-height: 70vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-md);
+      }
+
+      .mobile-drawer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .drawer-tab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 11px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #f8fafc;
+        color: var(--ink);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .drawer-tab.active {
+        background: linear-gradient(90deg, #000000 0%, #1e3a8a 100%);
+        border-color: #1e3a8a;
+        color: #ffffff;
+      }
+
+      .drawer-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        border: 1px solid transparent;
+        transition: transform 0.14s ease, opacity 0.14s ease, border-color 0.14s ease;
+        white-space: nowrap;
+        min-height: 40px;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-dark {
+        background: linear-gradient(90deg, #000000 0%, #0f172a 48%, #1e3a8a 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 18px -8px rgba(2, 6, 23, 0.5);
+      }
+
+      .btn-blue {
+        background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 18px -8px rgba(29, 78, 216, 0.45);
+      }
+
+      .btn-outline {
+        background: #ffffff;
+        color: var(--ink);
+        border-color: #cbd5e1;
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: #f0f7ff;
+      }
+
+      .btn-sm {
+        padding: 7px 13px;
+        font-size: 0.76rem;
+        min-height: 36px;
+        border-radius: 10px;
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      /* ===== PASSWORD LOCK SCREEN ===== */
+      .lock-screen {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .lock-body {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px 40px;
+      }
+
+      .lock-card {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-dark);
+      }
+
+      .lock-head {
+        background: linear-gradient(135deg, #000000 0%, #020617 50%, #172554 100%);
+        color: #ffffff;
+        padding: 26px 24px 22px;
+        text-align: center;
+        border-bottom: 2px solid rgba(56, 189, 248, 0.35);
+      }
+
+      .lock-brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .lock-brand-text {
+        text-align: left;
+      }
+
+      .lock-brand-text strong {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+
+      .lock-brand-text span {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--sky-bright);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .tier-chip-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.28);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: #bae6fd;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .lock-content {
+        padding: 24px 22px 26px;
+      }
+
+      .lock-content h1 {
+        font-size: 1.32rem;
+        font-weight: 900;
+        color: var(--black);
+        text-align: center;
+        margin-bottom: 6px;
+      }
+
+      .lock-desc {
+        font-size: 0.84rem;
+        color: var(--muted);
+        text-align: center;
+        margin-bottom: 18px;
+      }
+
+      .lock-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .input-label {
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: var(--ink);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: -6px;
+      }
+
+      .pw-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .pw-input {
+        width: 100%;
+        padding: 13px 72px 13px 14px;
+        border-radius: 12px;
+        border: 1.5px solid #cbd5e1;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--black);
+        background: #ffffff;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .pw-input:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      }
+
+      .toggle-pw {
+        position: absolute;
+        right: 8px;
+        padding: 6px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: var(--ink);
+        font-size: 0.74rem;
+        font-weight: 800;
+      }
+
+      .lock-error {
+        font-size: 0.79rem;
+        font-weight: 700;
+        color: var(--red);
+        background: var(--red-bg);
+        border: 1px solid #fecaca;
+        border-radius: 10px;
+        padding: 9px 12px;
+        text-align: center;
+      }
+
+      .lock-links {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        text-align: center;
+      }
+
+      .lock-back-link {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--blue);
+      }
+
+      .lock-note {
+        margin-top: 12px;
+        font-size: 0.72rem;
+        color: var(--subtle);
+        text-align: center;
+      }
+
+      /* ===== BREADCRUMB BAR ===== */
+      .breadcrumb-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 18px 0 8px;
+        font-size: 0.78rem;
+        color: var(--subtle);
+      }
+
+      .crumb-path {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .crumb-active {
+        color: var(--blue);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      /* ===== MAIN SECTIONS ===== */
+      .main-area {
+        padding: 10px 0 44px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: var(--blue-royal);
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .pill-dark {
+        background: linear-gradient(90deg, #000000 0%, #172554 100%);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .pill-live {
+        background: var(--emerald-bg);
+        border-color: var(--emerald-border);
+        color: var(--emerald);
+      }
+
+      .pill-soon {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+      }
+
+      /* ===== OVERVIEW HERO ===== */
+      .hero-card {
+        border-radius: 26px;
+        padding: 32px;
+        background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #ebf3ff 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+        margin-bottom: 26px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.9fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+        color: var(--black);
+        margin: 14px 0 12px;
+      }
+
+      .title-accent {
+        color: var(--blue);
+      }
+
+      .hero-desc {
+        font-size: 0.94rem;
+        color: var(--muted);
+        max-width: 590px;
+        margin-bottom: 20px;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .trust-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .trust-chip {
+        padding: 6px 11px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      /* Dark Ecosystem Command Card */
+      .cmd-card {
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .cmd-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .cmd-head-title {
+        font-size: 1rem;
+        font-weight: 900;
+        color: #ffffff;
+      }
+
+      .cmd-head-sub {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--sky-bright);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .cmd-status-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.35);
+        border: 1px solid rgba(96, 165, 250, 0.45);
+        color: #bae6fd;
+        font-size: 0.66rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .cmd-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .cmd-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        text-align: left;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .cmd-row:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(56, 189, 248, 0.45);
+      }
+
+      .cmd-row.featured {
+        border-color: rgba(56, 189, 248, 0.5);
+        background: rgba(29, 78, 216, 0.2);
+      }
+
+      .cmd-row strong {
+        display: block;
+        font-size: 0.88rem;
+        color: #ffffff;
+      }
+
+      .cmd-row small {
+        display: block;
+        font-size: 0.72rem;
+        color: #cbd5e1;
+      }
+
+      .cmd-tag {
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--sky-bright);
+        white-space: nowrap;
+      }
+
+      .cmd-tag.live {
+        color: #6ee7b7;
+      }
+
+      .cmd-foot {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 0.72rem;
+        color: #94a3b8;
+      }
+
+      /* ===== MODULE CARDS GRID ===== */
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+        font-weight: 900;
+        color: var(--black);
+        letter-spacing: -0.02em;
+        margin-top: 6px;
+      }
+
+      .section-head p {
+        font-size: 0.86rem;
+        color: var(--muted);
+        max-width: 460px;
+      }
+
+      .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+
+      .module-card {
+        border-radius: 22px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        border-top: 4px solid var(--blue);
+      }
+
+      .module-card.is-live {
+        border-top-color: var(--black);
+      }
+
+      .module-card.is-soon {
+        border-top-color: var(--sky);
+      }
+
+      .module-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .icon-box {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .icon-box-dark {
+        background: var(--black);
+        color: var(--sky-bright);
+      }
+
+      .icon-box-blue {
+        background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+        color: #ffffff;
+      }
+
+      .module-label {
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--blue);
+      }
+
+      .module-card h3 {
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: var(--black);
+        margin-top: 2px;
+      }
+
+      .module-sub {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .module-points {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+        flex-grow: 1;
+      }
+
+      .module-points li {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+      }
+
+      .module-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--blue);
+        margin-top: 7px;
+        flex-shrink: 0;
+      }
+
+      /* Support Strip */
+      .support-strip {
+        border-radius: 22px;
+        padding: 20px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .support-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 720px;
+        min-width: 0;
+      }
+
+      .support-info strong {
+        display: block;
+        font-size: 0.94rem;
+        color: var(--black);
+        margin-bottom: 2px;
+      }
+
+      .support-info p {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* ===== MODULE DETAIL PAGE (LIVE PLAYER) ===== */
+      .module-head-card {
+        border-radius: 24px;
+        padding: 24px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+
+      .module-head-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .module-head-card h1 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        font-weight: 900;
+        color: var(--black);
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .module-head-card p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        max-width: 680px;
+      }
+
+      .portal-grid {
+        display: grid;
+        grid-template-columns: 1.65fr 0.95fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .card-shell {
+        border-radius: 22px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        min-width: 0;
+      }
+
+      .player-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #020617;
+      }
+
+      .player-box iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .player-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 100%);
+        color: var(--black);
+        gap: 8px;
+      }
+
+      .player-placeholder strong {
+        font-size: 1.05rem;
+      }
+
+      .player-placeholder span {
+        font-size: 0.84rem;
+        color: var(--muted);
+        max-width: 400px;
+      }
+
+      .now-playing {
+        padding: 20px;
+      }
+
+      .now-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .now-playing h2 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--black);
+        margin-bottom: 5px;
+      }
+
+      .now-playing p {
+        font-size: 0.87rem;
+        color: var(--muted);
+      }
+
+      .nav-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .playlist-head {
+        padding: 15px 18px;
+        background: linear-gradient(90deg, #000000 0%, #172554 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .playlist-head h3 {
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .playlist-count {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--sky-bright);
+        white-space: nowrap;
+      }
+
+      .part-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .part-item {
+        width: 100%;
+        text-align: left;
+        background: #ffffff;
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        transition: background 0.14s ease;
+      }
+
+      .part-item:last-child {
+        border-bottom: none;
+      }
+
+      .part-item:hover:not(:disabled) {
+        background: #f0f7ff;
+      }
+
+      .part-item.active {
+        background: #eff6ff;
+        border-left: 4px solid var(--blue);
+        padding-left: 12px;
+      }
+
+      .part-item:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        background: #f8fafc;
+      }
+
+      .part-label {
+        display: block;
+        font-size: 0.69rem;
+        font-weight: 800;
+        color: var(--blue);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .part-title {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 2px;
+      }
+
+      .part-status {
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .status-ready {
+        background: var(--emerald-bg);
+        color: var(--emerald);
+        border: 1px solid var(--emerald-border);
+      }
+
+      .status-soon {
+        background: #f1f5f9;
+        color: #64748b;
+        border: 1px solid #cbd5e1;
+      }
+
+      /* ===== COMING SOON MODULE PAGE ===== */
+      .soon-hero {
+        border-radius: 26px;
+        padding: 36px 26px;
+        text-align: center;
+        margin-bottom: 22px;
+      }
+
+      .soon-icon-ring {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 14px;
+        border-radius: 20px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        color: var(--sky-bright);
+        display: grid;
+        place-items: center;
+      }
+
+      .soon-hero h2 {
+        font-size: clamp(1.45rem, 3vw, 2.2rem);
+        font-weight: 900;
+        color: #ffffff;
+        margin: 10px 0 8px;
+      }
+
+      .soon-hero p {
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        max-width: 560px;
+        margin: 0 auto 20px;
+      }
+
+      .soon-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .roadmap-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .roadmap-card {
+        border-radius: 18px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .roadmap-card h3 {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--black);
+        margin: 3px 0 4px;
+      }
+
+      .roadmap-card p {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* ===== DARK FOOTER (MATCHES RAMMS GROUPS) ===== */
+      .site-footer {
+        background: linear-gradient(180deg, #020617 0%, #000000 50%, #172554 100%);
+        border-top: 1px solid rgba(30, 58, 138, 0.55);
+        color: #cbd5e1;
+        padding: 40px 0 24px;
+        margin-top: 26px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .footer-brand strong {
+        color: #ffffff;
+        font-size: 1.02rem;
+        font-weight: 900;
+      }
+
+      .site-footer h4 {
+        color: #f1f5f9;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 10px;
+      }
+
+      .site-footer p,
+      .footer-list li {
+        font-size: 0.79rem;
+        color: #94a3b8;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .footer-list {
+        list-style: none;
+      }
+
+      .footer-list button,
+      .footer-list a {
+        background: none;
+        border: none;
+        color: #94a3b8;
+        font-size: 0.79rem;
+        padding: 0;
+        text-align: left;
+      }
+
+      .footer-list button:hover,
+      .footer-list a:hover {
+        color: var(--sky-bright);
+      }
+
+      .footer-bottom {
+        padding-top: 18px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        text-align: center;
+        font-size: 0.74rem;
+        color: #64748b;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 980px) {
+        .nav-links,
+        .top-actions .hide-mobile {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .mobile-tab-strip {
+          display: flex;
+        }
+
+        .hero-grid,
+        .portal-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .modules-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .status-hide-sm {
+          display: none;
+        }
+
+        .wrap {
+          padding: 0 14px;
+        }
+
+        .hero-card {
+          padding: 22px 18px;
+        }
+
+        .modules-grid,
+        .roadmap-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .module-head-card {
+          padding: 18px;
+        }
+
+        .nav-controls .btn {
+          flex: 1 1 130px;
+        }
+
+        .soon-hero {
+          padding: 28px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== PASSWORD LOCK GATE ===== -->
+    <section class="lock-screen" id="lockGate" aria-label="Portal Access Lock">
+      <div class="status-bar">
+        <div class="wrap status-inner">
+          <div class="status-left">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="status-sky">DB 360 COURSE PORTAL</span>
+            <span class="status-sep status-hide-sm">|</span>
+            <span class="status-hide-sm">Powered by RAMMS GROUPS</span>
+          </div>
+          <div class="status-right">
+            <span>MSME: UDYAM-UP-70-0040454</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lock-body">
+        <div class="lock-card">
+          <div class="lock-head">
+            <div class="lock-brand-row">
+              <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect width="64" height="64" rx="16" fill="#102a6b" />
+                <path d="M54 26 A23 23 0 1 1 43.5 12" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="50.3" cy="18" r="3.2" fill="#ffffff" />
+                <path d="M18 22.5 L22.5 22.5 C28 22.5 30 26.2 30 32 C30 37.8 28 41.5 22.5 41.5 L18 41.5 Z" stroke="#ffffff" stroke-width="3.7" stroke-linejoin="round" />
+                <path d="M34.5 41.5 L34.5 22.5 L40.2 22.5 C43.8 22.5 45.2 24.6 45.2 27.1 C45.2 29.6 43.6 31.6 40 31.6 L34.5 31.6 M40.2 31.6 C44.6 31.6 46.5 33.8 46.5 36.6 C46.5 39.5 44.5 41.5 40.6 41.5 L34.5 41.5" stroke="#38bdf8" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="lock-brand-text">
+                <strong>DB 360</strong>
+                <span>Powered by RAMMS GROUPS</span>
+              </div>
+            </div>
+            <span class="tier-chip-dark">Creator Plan • ₹299</span>
+          </div>
+
+          <div class="lock-content">
+            <h1>Enter Access Password</h1>
+            <p class="lock-desc">
+              This portal is password protected. Enter the official access password shared after your enrollment confirmation.
+            </p>
+
+            <form class="lock-form" id="lockForm" autocomplete="off">
+              <label class="input-label" for="pwInput">Course Access Password</label>
+              <div class="pw-row">
+                <input
+                  id="pwInput"
+                  type="password"
+                  class="pw-input"
+                  placeholder="Enter password"
+                  required
+                  autocapitalize="characters"
+                  spellcheck="false"
+                />
+                <button type="button" class="toggle-pw" id="togglePwBtn">Show</button>
+              </div>
+
+              <div class="lock-error hidden" id="lockError" role="alert"></div>
+
+              <button type="submit" class="btn btn-dark btn-full" id="unlockBtn">
+                Unlock Creator Portal →
+              </button>
+            </form>
+
+            <div class="lock-links">
+              <a id="lockWaLink" href="https://wa.me/919123742511" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                Need Password? Message on WhatsApp
+              </a>
+              <a href="https://db360.rammsgroups.in" class="lock-back-link">
+                ← Back to DB 360 Website
+              </a>
+            </div>
+
+            <p class="lock-note">
+              Single-buyer personal learning access only. Do not share your password.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROTECTED PORTAL APP ===== -->
+    <div id="courseApp" class="hidden">
+      <div class="status-bar">
+        <div class="wrap status-inner">
+          <div class="status-left">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="status-sky" id="statusTier">CREATOR PLAN • ₹299</span>
+            <span class="status-sep status-hide-sm">|</span>
+            <span class="status-hide-sm">Includes Starter ₹149 Plan</span>
+          </div>
+          <div class="status-right">
+            <span>MSME: UDYAM-UP-70-0040454</span>
+            <span class="status-sep status-hide-sm">•</span>
+            <span class="status-hide-sm">Personal Access Only</span>
+          </div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Overview">
+            <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#102a6b" />
+              <path d="M54 26 A23 23 0 1 1 43.5 12" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="50.3" cy="18" r="3.2" fill="#ffffff" />
+              <path d="M18 22.5 L22.5 22.5 C28 22.5 30 26.2 30 32 C30 37.8 28 41.5 22.5 41.5 L18 41.5 Z" stroke="#ffffff" stroke-width="3.7" stroke-linejoin="round" />
+              <path d="M34.5 41.5 L34.5 22.5 L40.2 22.5 C43.8 22.5 45.2 24.6 45.2 27.1 C45.2 29.6 43.6 31.6 40 31.6 L34.5 31.6 M40.2 31.6 C44.6 31.6 46.5 33.8 46.5 36.6 C46.5 39.5 44.5 41.5 40.6 41.5 L34.5 41.5" stroke="#38bdf8" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>
+              <span class="brand-title">DB 360</span>
+              <span class="brand-sub">Creator Plan • ₹299</span>
+            </span>
+          </button>
+
+          <nav class="nav-links" id="desktopNav" aria-label="Course Modules"></nav>
+
+          <div class="top-actions">
+            <a href="https://db360.rammsgroups.in" class="btn btn-outline btn-sm hide-mobile">
+              DB 360 ↗
+            </a>
+            <button type="button" class="btn btn-outline btn-sm hide-mobile" id="lockOutBtn">
+              Lock
+            </button>
+            <a id="waTopBtn" href="https://wa.me/919123742511" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm hide-mobile">
+              WhatsApp Help
+            </a>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+              ☰
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-tab-strip" id="mobileTabStrip" role="tablist" aria-label="Quick Module Switch"></div>
+
+        <div class="mobile-drawer hidden" id="mobileDrawer">
+          <div class="mobile-drawer-grid" id="mobileDrawerGrid"></div>
+          <div class="drawer-actions">
+            <a id="waDrawerBtn" href="https://wa.me/919123742511" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm btn-full">
+              WhatsApp Help
+            </a>
+            <button type="button" class="btn btn-outline btn-sm btn-full" id="lockOutMobileBtn">
+              Lock Portal
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap breadcrumb-bar">
+        <div class="crumb-path">
+          <span>DB 360 Portal</span>
+          <span>›</span>
+          <span>Creator Plan (₹299)</span>
+          <span>›</span>
+          <span class="crumb-active" id="crumbActive">Overview</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="backOverviewBtn">
+          ← Back to Overview
+        </button>
+      </div>
+
+      <main class="wrap main-area" id="mainContainer"></main>
+
+      <footer class="site-footer">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-brand">
+                <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect width="64" height="64" rx="16" fill="#102a6b" />
+                  <path d="M54 26 A23 23 0 1 1 43.5 12" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="50.3" cy="18" r="3.2" fill="#ffffff" />
+                  <path d="M18 22.5 L22.5 22.5 C28 22.5 30 26.2 30 32 C30 37.8 28 41.5 22.5 41.5 L18 41.5 Z" stroke="#ffffff" stroke-width="3.7" stroke-linejoin="round" />
+                  <path d="M34.5 41.5 L34.5 22.5 L40.2 22.5 C43.8 22.5 45.2 24.6 45.2 27.1 C45.2 29.6 43.6 31.6 40 31.6 L34.5 31.6 M40.2 31.6 C44.6 31.6 46.5 33.8 46.5 36.6 C46.5 39.5 44.5 41.5 40.6 41.5 L34.5 41.5" stroke="#38bdf8" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <strong>DB 360 • RAMMS GROUPS</strong>
+              </div>
+              <p>
+                Official Creator Plan (₹299) learning portal covering ChatGPT, Canva, and Gemini — powered by RAMMS GROUPS.
+              </p>
+            </div>
+
+            <div>
+              <h4>Course Modules</h4>
+              <ul class="footer-list" id="footerModuleLinks"></ul>
+            </div>
+
+            <div>
+              <h4>Official Links</h4>
+              <ul class="footer-list">
+                <li><a href="https://db360.rammsgroups.in" target="_blank" rel="noopener noreferrer">db360.rammsgroups.in ↗</a></li>
+                <li><a href="https://rammsgroups.in" target="_blank" rel="noopener noreferrer">rammsgroups.in ↗</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Support &amp; Entity</h4>
+              <ul class="footer-list">
+                <li>MSME: UDYAM-UP-70-0040454</li>
+                <li><a href="https://wa.me/919123742511" target="_blank" rel="noopener noreferrer">WhatsApp: +91 91237 42511</a></li>
+                <li><a href="mailto:info@rammsgroups.in">info@rammsgroups.in</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            © 2026 DB 360 • Powered by RAMMS GROUPS. Personal learning access only. Not affiliated with OpenAI, Canva, or Google.
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const COURSE_CONFIG = {
+        planName: 'Creator Plan',
+        price: '₹299',
+        tierLabel: 'Creator Plan • ₹299',
+        includedNote: 'Includes the full ₹149 Starter Plan (ChatGPT)',
+        whatsappNumber: '919123742511',
+        email: 'info@rammsgroups.in',
+        storageKey: 'db360_creator299_unlocked',
+      };
+
+      // Encoded portal passcode — do not store raw passcodes in HTML comments.
+      // To rotate quickly later, put the new passcode in plainPasswordOverride.
+      const AUTH_CONFIG = {
+        encodedPasswordCodes: [71, 69, 54, 57, 51, 48, 70, 85, 53, 60, 60, 48, 83, 58, 85, 54],
+        plainPasswordOverride: '',
+      };
+
+      // Each module opens on its own separate view (like rammsgroups.in sections).
+      // To add a new lesson later, simply paste the Unlisted YouTube URL into videoUrl: ''.
+      // As soon as any lesson in a module gets a videoUrl, that module turns LIVE automatically.
+      const MODULES = [
+        {
+          id: 'chatgpt',
+          code: 'Module 01',
+          name: 'ChatGPT',
+          subtitle: 'Smart Writing & Daily Help',
+          icon: 'chatgpt',
+          iconTheme: 'dark',
+          includedFrom: 'Included from ₹149 Starter',
+          summary: 'Step-by-step ChatGPT training — start watching Part 1 right here. Upcoming parts will unlock automatically in this section.',
+          highlights: [
+            'Write clear prompts in simple language',
+            'Create study notes, emails, and replies fast',
+            'Save time on daily planning and ideas',
+          ],
+          lessons: [
+            {
+              partLabel: 'Part 1',
+              title: 'Introduction & Getting Started',
+              duration: 'Part 1 Video',
+              videoCodes: [57, 68, 125, 116, 122, 55, 123, 68, 85, 124, 51],
+              videoUrl: '',
+              note: 'Watch Part 1 carefully and practice the steps alongside the video.',
+            },
+            {
+              partLabel: 'Part 2',
+              title: 'Smart Prompting Basics',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Part 2 will be unlocked here once uploaded.',
+            },
+            {
+              partLabel: 'Part 3',
+              title: 'Daily Study & Work Workflows',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Part 3 will be unlocked here once uploaded.',
+            },
+            {
+              partLabel: 'Part 4',
+              title: 'Practical Examples & Next Steps',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Part 4 will be unlocked here once uploaded.',
+            },
+          ],
+        },
+        {
+          id: 'canva',
+          code: 'Module 02',
+          name: 'Canva',
+          subtitle: 'Clean Visual Design',
+          icon: 'canva',
+          iconTheme: 'blue',
+          includedFrom: 'Creator Plan Module',
+          summary: 'Learn clean graphic design for posters, banners, thumbnails, and social media posts — launching right inside this dedicated Canva page.',
+          highlights: [
+            'Make posters, banners, and thumbnails',
+            'Build clean slide decks and social posts',
+            'Use ready layouts for business branding',
+          ],
+          lessons: [
+            {
+              partLabel: 'Part 1',
+              title: 'Canva Interface & Quick Setup',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Learn the dashboard, templates, and essential design tools.',
+            },
+            {
+              partLabel: 'Part 2',
+              title: 'Posters, Social Posts & Thumbnails',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Design eye-catching visuals for Instagram, YouTube, and WhatsApp.',
+            },
+            {
+              partLabel: 'Part 3',
+              title: 'Brand Colors, Fonts & Slide Decks',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Build consistent branding layouts and clean presentation slides.',
+            },
+            {
+              partLabel: 'Part 4',
+              title: 'Export Quality & Practical Workflow',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Export crisp PNG/PDF files ready for printing and posting.',
+            },
+          ],
+        },
+        {
+          id: 'gemini',
+          code: 'Module 03',
+          name: 'Gemini',
+          subtitle: 'Fast Research & Summaries',
+          icon: 'gemini',
+          iconTheme: 'dark',
+          includedFrom: 'Creator Plan Module',
+          summary: 'Master quick research, summarizing long notes, and combining ideas with visual tasks — launching right inside this dedicated Gemini page.',
+          highlights: [
+            'Research topics and organize ideas quickly',
+            'Summarize long notes and documents',
+            'Pair text planning with visual tasks',
+          ],
+          lessons: [
+            {
+              partLabel: 'Part 1',
+              title: 'Gemini Basics & Smart Questions',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Start with clear prompting to get structured answers fast.',
+            },
+            {
+              partLabel: 'Part 2',
+              title: 'Summarizing Long Notes & Docs',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Turn big chapters, PDFs, or long texts into neat study notes.',
+            },
+            {
+              partLabel: 'Part 3',
+              title: 'Content Ideas & Research Planning',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Plan reels, posts, scripts, and project outlines cleanly.',
+            },
+            {
+              partLabel: 'Part 4',
+              title: 'Pairing Gemini With Canva & Daily Work',
+              duration: 'Coming Soon',
+              videoUrl: '',
+              note: 'Combine fast research with clean visual delivery.',
+            },
+          ],
+        },
+      ];
+
+      const ICON_NODES = {
+        home: [
+          ['path', { d: 'M3 10.5 12 3l9 7.5' }],
+          ['path', { d: 'M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5' }],
+          ['path', { d: 'M9 21v-7h6v7' }],
+        ],
+        chatgpt: [
+          ['path', { d: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' }],
+          ['path', { d: 'M8 9h8' }],
+          ['path', { d: 'M8 13h5' }],
+        ],
+        canva: [
+          ['rect', { width: '18', height: '14', x: '3', y: '5', rx: '3' }],
+          ['circle', { cx: '8.5', cy: '10', r: '1.5' }],
+          ['path', { d: 'm21 15-5-5L5 21' }],
+        ],
+        gemini: [
+          ['path', { d: 'M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z' }],
+        ],
+        claude: [
+          ['polyline', { points: '16 18 22 12 16 6' }],
+          ['polyline', { points: '8 6 2 12 8 18' }],
+          ['line', { x1: '14', y1: '4', x2: '10', y2: '20' }],
+        ],
+        clock: [
+          ['circle', { cx: '12', cy: '12', r: '9' }],
+          ['polyline', { points: '12 7 12 12 15 14' }],
+        ],
+        shield: [
+          ['path', { d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z' }],
+          ['path', { d: 'm9 12 2 2 4-4' }],
+        ],
+      };
+
+      function createSvg(name, size) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', String(size || 20));
+        svg.setAttribute('height', String(size || 20));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.1');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        (ICON_NODES[name] || []).forEach(([tag, attrs]) => {
+          const el = document.createElementNS(ns, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+          svg.appendChild(el);
+        });
+        return svg;
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function decodeCodes(codes) {
+        if (!Array.isArray(codes) || codes.length === 0) return '';
+        return codes.map((n) => String.fromCharCode(n - 3)).join('');
+      }
+
+      function extractYouTubeId(input) {
+        if (!input) return '';
+        const trimmed = input.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+        const match = trimmed.match(
+          /(?:youtu\.be\/|youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+        );
+        return match ? match[1] : '';
+      }
+
+      function checkPassword(rawInput) {
+        const entered = rawInput.trim();
+        const expected = AUTH_CONFIG.plainPasswordOverride
+          ? AUTH_CONFIG.plainPasswordOverride.trim()
+          : decodeCodes(AUTH_CONFIG.encodedPasswordCodes);
+        return entered.length > 0 && entered === expected;
+      }
+
+      function buildWaUrl(msg) {
+        return 'https://wa.me/' + COURSE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(msg);
+      }
+
+      const processedModules = MODULES.map((m) => {
+        const lessons = m.lessons.map((l) => ({
+          ...l,
+          videoId: l.videoUrl ? extractYouTubeId(l.videoUrl) : decodeCodes(l.videoCodes),
+        }));
+        const liveCount = lessons.filter((l) => Boolean(l.videoId)).length;
+        return { ...m, lessons, liveCount, isLive: liveCount > 0 };
+      });
+
+      const lockGate = document.getElementById('lockGate');
+      const courseApp = document.getElementById('courseApp');
+      const lockForm = document.getElementById('lockForm');
+      const pwInput = document.getElementById('pwInput');
+      const togglePwBtn = document.getElementById('togglePwBtn');
+      const lockError = document.getElementById('lockError');
+      const unlockBtn = document.getElementById('unlockBtn');
+
+      const desktopNav = document.getElementById('desktopNav');
+      const mobileTabStrip = document.getElementById('mobileTabStrip');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileDrawerGrid = document.getElementById('mobileDrawerGrid');
+      const menuToggle = document.getElementById('menuToggle');
+      const footerModuleLinks = document.getElementById('footerModuleLinks');
+      const crumbActive = document.getElementById('crumbActive');
+      const backOverviewBtn = document.getElementById('backOverviewBtn');
+      const mainContainer = document.getElementById('mainContainer');
+
+      let activePage = 'home';
+      const lessonIndexByModule = {};
+      processedModules.forEach((m) => {
+        const firstLive = m.lessons.findIndex((l) => Boolean(l.videoId));
+        lessonIndexByModule[m.id] = firstLive >= 0 ? firstLive : 0;
+      });
+
+      let failedAttempts = 0;
+
+      document.getElementById('lockWaLink').href = buildWaUrl(
+        'Hello DB 360 Team, I enrolled in ' + COURSE_CONFIG.tierLabel + ' and need my access password.'
+      );
+      const helpWa = buildWaUrl('Hello DB 360 Team, I need help with ' + COURSE_CONFIG.tierLabel + ' portal.');
+      document.getElementById('waTopBtn').href = helpWa;
+      document.getElementById('waDrawerBtn').href = helpWa;
+
+      function getNavItems() {
+        return [
+          { id: 'home', label: 'Overview', badge: '', isLive: false },
+          ...processedModules.map((m) => ({
+            id: m.id,
+            label: m.name,
+            badge: m.isLive ? 'Live' : 'Soon',
+            isLive: m.isLive,
+          })),
+        ];
+      }
+
+      function renderNavigation() {
+        const items = getNavItems();
+        desktopNav.textContent = '';
+        mobileTabStrip.textContent = '';
+        mobileDrawerGrid.textContent = '';
+        footerModuleLinks.textContent = '';
+
+        items.forEach((item) => {
+          // Desktop nav pill
+          const deskBtn = el('button', 'nav-tab' + (activePage === item.id ? ' active' : ''));
+          deskBtn.type = 'button';
+          deskBtn.textContent = item.label;
+          if (item.badge) {
+            deskBtn.appendChild(
+              el('span', 'nav-tab-badge ' + (item.isLive ? 'badge-live-sm' : 'badge-soon-sm'), item.badge)
+            );
+          }
+          if (activePage === item.id) deskBtn.setAttribute('aria-current', 'page');
+          deskBtn.addEventListener('click', () => navigateTo(item.id));
+          desktopNav.appendChild(deskBtn);
+
+          // Mobile quick tab strip
+          const stripBtn = el('button', 'nav-tab' + (activePage === item.id ? ' active' : ''));
+          stripBtn.type = 'button';
+          stripBtn.setAttribute('role', 'tab');
+          stripBtn.setAttribute('aria-selected', activePage === item.id ? 'true' : 'false');
+          stripBtn.textContent = item.label;
+          if (item.badge) {
+            stripBtn.appendChild(
+              el('span', 'nav-tab-badge ' + (item.isLive ? 'badge-live-sm' : 'badge-soon-sm'), item.badge)
+            );
+          }
+          stripBtn.addEventListener('click', () => navigateTo(item.id));
+          mobileTabStrip.appendChild(stripBtn);
+
+          // Mobile drawer grid
+          const drawBtn = el('button', 'drawer-tab' + (activePage === item.id ? ' active' : ''));
+          drawBtn.type = 'button';
+          drawBtn.appendChild(el('span', '', item.label));
+          if (item.badge) {
+            drawBtn.appendChild(
+              el('span', 'nav-tab-badge ' + (item.isLive ? 'badge-live-sm' : 'badge-soon-sm'), item.badge)
+            );
+          }
+          drawBtn.addEventListener('click', () => navigateTo(item.id));
+          mobileDrawerGrid.appendChild(drawBtn);
+        });
+
+        // Footer module links
+        processedModules.forEach((m) => {
+          const li = el('li');
+          const b = el('button', '', m.name + (m.isLive ? ' (Part 1 Live)' : ' (Coming Soon)'));
+          b.type = 'button';
+          b.addEventListener('click', () => navigateTo(m.id));
+          li.appendChild(b);
+          footerModuleLinks.appendChild(li);
+        });
+      }
+
+      function renderOverview() {
+        const frag = document.createDocumentFragment();
+        const totalLiveModules = processedModules.filter((m) => m.isLive).length;
+        const firstLiveModule = processedModules.find((m) => m.isLive) || processedModules[0];
+
+        // Split Hero
+        const hero = el('section', 'hero-card');
+        const heroGrid = el('div', 'hero-grid');
+
+        const left = el('div');
+        left.appendChild(el('span', 'pill pill-dark', 'Official Portal • ' + COURSE_CONFIG.tierLabel));
+        const h1 = el('h1', 'hero-title', 'Welcome to Your ');
+        h1.appendChild(el('span', 'title-accent', COURSE_CONFIG.planName + ' Portal'));
+        left.appendChild(h1);
+        left.appendChild(
+          el(
+            'p',
+            'hero-desc',
+            COURSE_CONFIG.includedNote +
+              '. Every tool has its own separate section so learning stays neat and easy on mobile or laptop. Start watching ChatGPT Part 1 now while Canva and Gemini unlock next.'
+          )
+        );
+
+        const cta = el('div', 'hero-cta');
+        const startBtn = el('button', 'btn btn-dark', 'Watch ' + firstLiveModule.name + ' Part 1 →');
+        startBtn.type = 'button';
+        startBtn.addEventListener('click', () => navigateTo(firstLiveModule.id));
+        cta.appendChild(startBtn);
+
+        const waBtn = el('a', 'btn btn-outline', 'WhatsApp Support');
+        waBtn.href = helpWa;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        cta.appendChild(waBtn);
+        left.appendChild(cta);
+
+        const chips = el('div', 'trust-chips');
+        chips.appendChild(el('span', 'trust-chip', processedModules.length + ' Separate Course Sections'));
+        chips.appendChild(el('span', 'trust-chip', totalLiveModules + ' Live Module Now'));
+        chips.appendChild(el('span', 'trust-chip', 'Mobile & Laptop Ready'));
+        left.appendChild(chips);
+
+        // Dark Command Summary Card
+        const cmd = el('aside', 'command-card cmd-card');
+        const cmdHead = el('div', 'cmd-head');
+        const cmdHeadLeft = el('div');
+        cmdHeadLeft.appendChild(el('div', 'cmd-head-title', 'DB 360 Course Hub'));
+        cmdHeadLeft.appendChild(el('div', 'cmd-head-sub', 'Powered by RAMMS GROUPS'));
+        cmdHead.appendChild(cmdHeadLeft);
+        cmdHead.appendChild(el('span', 'cmd-status-pill', 'Active 2026'));
+        cmd.appendChild(cmdHead);
+
+        const rows = el('div', 'cmd-rows');
+        processedModules.forEach((m) => {
+          const row = el('button', 'cmd-row' + (m.isLive ? ' featured' : ''));
+          row.type = 'button';
+          const info = el('div');
+          info.appendChild(el('strong', '', m.name));
+          info.appendChild(el('small', '', m.subtitle));
+          row.appendChild(info);
+          row.appendChild(
+            el('span', 'cmd-tag' + (m.isLive ? ' live' : ''), m.isLive ? m.liveCount + ' Live →' : 'Coming Soon')
+          );
+          row.addEventListener('click', () => navigateTo(m.id));
+          rows.appendChild(row);
+        });
+        cmd.appendChild(rows);
+
+        const cmdFoot = el('div', 'cmd-foot');
+        cmdFoot.appendChild(el('span', '', 'MSME: UDYAM-UP-70-0040454'));
+        cmdFoot.appendChild(el('span', '', 'Single-Buyer License'));
+        cmd.appendChild(cmdFoot);
+
+        heroGrid.appendChild(left);
+        heroGrid.appendChild(cmd);
+        hero.appendChild(heroGrid);
+        frag.appendChild(hero);
+
+        // Separate Course Module Cards
+        const secHead = el('div', 'section-head');
+        const headLeft = el('div');
+        headLeft.appendChild(el('span', 'pill', 'Course Divisions'));
+        headLeft.appendChild(el('h2', '', 'Open Any Course Section'));
+        secHead.appendChild(headLeft);
+        secHead.appendChild(
+          el(
+            'p',
+            '',
+            'ChatGPT Part 1 is live right now. Canva and Gemini sections are ready and marked Coming Soon until uploaded.'
+          )
+        );
+        frag.appendChild(secHead);
+
+        const grid = el('section', 'modules-grid');
+        processedModules.forEach((m) => {
+          const card = el('article', 'titanium-card module-card ' + (m.isLive ? 'is-live' : 'is-soon'));
+          const top = el('div', 'module-card-top');
+          const iconBox = el('div', 'icon-box ' + (m.iconTheme === 'blue' ? 'icon-box-blue' : 'icon-box-dark'));
+          iconBox.appendChild(createSvg(m.icon, 22));
+          top.appendChild(iconBox);
+          top.appendChild(
+            el(
+              'span',
+              'pill ' + (m.isLive ? 'pill-live' : 'pill-soon'),
+              m.isLive ? m.liveCount + ' / ' + m.lessons.length + ' Live' : 'Coming Soon'
+            )
+          );
+          card.appendChild(top);
+
+          const titleWrap = el('div');
+          titleWrap.appendChild(el('span', 'module-label', m.code + ' • ' + m.includedFrom));
+          titleWrap.appendChild(el('h3', '', m.name));
+          titleWrap.appendChild(el('p', 'module-sub', m.subtitle));
+          card.appendChild(titleWrap);
+
+          const ul = el('ul', 'module-points');
+          m.highlights.forEach((pt) => {
+            const li = el('li');
+            li.appendChild(el('span', 'module-dot'));
+            li.appendChild(el('span', '', pt));
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+
+          const actionBtn = el(
+            'button',
+            'btn btn-full ' + (m.isLive ? 'btn-dark' : 'btn-outline'),
+            m.isLive ? 'Open ' + m.name + ' (Part 1 Live) →' : 'View ' + m.name + ' (Coming Soon)'
+          );
+          actionBtn.type = 'button';
+          actionBtn.addEventListener('click', () => navigateTo(m.id));
+          card.appendChild(actionBtn);
+
+          grid.appendChild(card);
+        });
+        frag.appendChild(grid);
+
+        // Support / Notice Strip
+        const strip = el('section', 'titanium-card support-strip');
+        const info = el('div', 'support-info');
+        const shieldBox = el('div', 'icon-box icon-box-dark');
+        shieldBox.appendChild(createSvg('shield', 22));
+        info.appendChild(shieldBox);
+        const textBox = el('div');
+        textBox.appendChild(el('strong', '', 'Personal Learning Access & Official Support'));
+        textBox.appendChild(
+          el(
+            'p',
+            '',
+            'Paid third-party AI subscriptions (ChatGPT Plus, Canva Pro, Gemini Advanced) are not included. For access help, message WhatsApp +91 91237 42511 or email info@rammsgroups.in.'
+          )
+        );
+        info.appendChild(textBox);
+        strip.appendChild(info);
+
+        const waStripBtn = el('a', 'btn btn-blue', 'Message Support ↗');
+        waStripBtn.href = helpWa;
+        waStripBtn.target = '_blank';
+        waStripBtn.rel = 'noopener noreferrer';
+        strip.appendChild(waStripBtn);
+        frag.appendChild(strip);
+
+        mainContainer.appendChild(frag);
+      }
+
+      function renderLiveModule(mod) {
+        const frag = document.createDocumentFragment();
+        const activeIdx = lessonIndexByModule[mod.id] || 0;
+
+        // Module header card
+        const head = el('section', 'titanium-card module-head-card');
+        const headLeft = el('div');
+        const meta = el('div', 'module-head-meta');
+        meta.appendChild(el('span', 'pill pill-dark', mod.code));
+        meta.appendChild(el('span', 'pill pill-live', mod.liveCount + ' / ' + mod.lessons.length + ' Live'));
+        meta.appendChild(el('span', 'pill', mod.includedFrom));
+        headLeft.appendChild(meta);
+        headLeft.appendChild(el('h1', '', mod.name + ' Course Module'));
+        headLeft.appendChild(el('p', '', mod.summary));
+        head.appendChild(headLeft);
+
+        const backBtn = el('button', 'btn btn-outline', '← All Modules');
+        backBtn.type = 'button';
+        backBtn.addEventListener('click', () => navigateTo('home'));
+        head.appendChild(backBtn);
+        frag.appendChild(head);
+
+        // Two-column player + playlist
+        const grid = el('section', 'portal-grid');
+
+        const playerShell = el('div', 'card-shell');
+        const playerBox = el('div', 'player-box');
+        playerShell.appendChild(playerBox);
+
+        const nowWrap = el('div', 'now-playing');
+        const nowMeta = el('div', 'now-meta');
+        const nowPartLabel = el('span', 'pill pill-live');
+        const nowDuration = el('span', 'pill pill-soon');
+        nowMeta.appendChild(nowPartLabel);
+        nowMeta.appendChild(nowDuration);
+        nowWrap.appendChild(nowMeta);
+
+        const nowTitle = el('h2');
+        const nowNote = el('p');
+        nowWrap.appendChild(nowTitle);
+        nowWrap.appendChild(nowNote);
+
+        const navCtrls = el('div', 'nav-controls');
+        const prevBtn = el('button', 'btn btn-outline', '← Previous Part');
+        prevBtn.type = 'button';
+        const nextBtn = el('button', 'btn btn-dark', 'Next Part →');
+        nextBtn.type = 'button';
+        navCtrls.appendChild(prevBtn);
+        navCtrls.appendChild(nextBtn);
+        nowWrap.appendChild(navCtrls);
+        playerShell.appendChild(nowWrap);
+
+        const listShell = el('aside', 'card-shell');
+        const listHead = el('div', 'playlist-head');
+        listHead.appendChild(el('h3', '', mod.name + ' Lessons'));
+        listHead.appendChild(el('span', 'playlist-count', mod.liveCount + ' / ' + mod.lessons.length + ' Live'));
+        listShell.appendChild(listHead);
+
+        const partList = el('div', 'part-list');
+        listShell.appendChild(partList);
+
+        grid.appendChild(playerShell);
+        grid.appendChild(listShell);
+        frag.appendChild(grid);
+        mainContainer.appendChild(frag);
+
+        function paintLesson(idx) {
+          lessonIndexByModule[mod.id] = idx;
+          const part = mod.lessons[idx];
+          playerBox.textContent = '';
+
+          if (part.videoId) {
+            const iframe = document.createElement('iframe');
+            iframe.src =
+              'https://www.youtube-nocookie.com/embed/' +
+              part.videoId +
+              '?rel=0&playsinline=1&modestbranding=1';
+            iframe.title = mod.name + ' ' + part.partLabel + ' - ' + part.title;
+            iframe.allow =
+              'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.allowFullscreen = true;
+            playerBox.appendChild(iframe);
+          } else {
+            const box = el('div', 'player-placeholder');
+            box.appendChild(el('strong', '', part.partLabel + ' — Coming Soon'));
+            box.appendChild(el('span', '', 'This lesson will play right here once the video is uploaded.'));
+            playerBox.appendChild(box);
+          }
+
+          nowPartLabel.textContent = mod.name + ' • ' + part.partLabel;
+          nowPartLabel.className = 'pill ' + (part.videoId ? 'pill-live' : 'pill-soon');
+          nowDuration.textContent = part.duration || '';
+          nowTitle.textContent = part.title;
+          nowNote.textContent = part.note || '';
+
+          prevBtn.disabled = idx === 0;
+          nextBtn.disabled = idx === mod.lessons.length - 1 || !mod.lessons[idx + 1].videoId;
+
+          partList.textContent = '';
+          mod.lessons.forEach((item, i) => {
+            const btn = el('button', 'part-item' + (i === idx ? ' active' : ''));
+            btn.type = 'button';
+            if (!item.videoId && i !== 0) btn.disabled = true;
+
+            const left = el('div');
+            left.appendChild(el('span', 'part-label', item.partLabel));
+            left.appendChild(el('span', 'part-title', item.title));
+
+            const status = el(
+              'span',
+              'part-status ' + (item.videoId ? 'status-ready' : 'status-soon'),
+              item.videoId ? 'Play' : 'Soon'
+            );
+
+            btn.appendChild(left);
+            btn.appendChild(status);
+            btn.addEventListener('click', () => paintLesson(i));
+            partList.appendChild(btn);
+          });
+        }
+
+        prevBtn.addEventListener('click', () => {
+          const cur = lessonIndexByModule[mod.id] || 0;
+          if (cur > 0) paintLesson(cur - 1);
+        });
+        nextBtn.addEventListener('click', () => {
+          const cur = lessonIndexByModule[mod.id] || 0;
+          const next = cur + 1;
+          if (next < mod.lessons.length && mod.lessons[next].videoId) paintLesson(next);
+        });
+
+        paintLesson(activeIdx);
+      }
+
+      function renderComingSoonModule(mod) {
+        const frag = document.createDocumentFragment();
+        const firstLive = processedModules.find((m) => m.isLive);
+
+        const head = el('section', 'titanium-card module-head-card');
+        const headLeft = el('div');
+        const meta = el('div', 'module-head-meta');
+        meta.appendChild(el('span', 'pill pill-dark', mod.code));
+        meta.appendChild(el('span', 'pill pill-soon', 'Coming Soon'));
+        meta.appendChild(el('span', 'pill', mod.includedFrom));
+        headLeft.appendChild(meta);
+        headLeft.appendChild(el('h1', '', mod.name + ' Course Module'));
+        headLeft.appendChild(el('p', '', mod.summary));
+        head.appendChild(headLeft);
+
+        const backBtn = el('button', 'btn btn-outline', '← All Modules');
+        backBtn.type = 'button';
+        backBtn.addEventListener('click', () => navigateTo('home'));
+        head.appendChild(backBtn);
+        frag.appendChild(head);
+
+        // Dark Coming Soon Banner
+        const hero = el('section', 'command-card soon-hero');
+        const ring = el('div', 'soon-icon-ring');
+        ring.appendChild(createSvg('clock', 30));
+        hero.appendChild(ring);
+        hero.appendChild(el('span', 'cmd-status-pill', mod.name + ' • Coming Soon'));
+        hero.appendChild(el('h2', '', mod.name + ' Lessons Are Coming Soon'));
+        hero.appendChild(
+          el(
+            'p',
+            '',
+            'Is module ke video lessons jald hi isi page par upload kiye jayenge. Tab tak aap ' +
+              (firstLive ? firstLive.name + ' Part 1' : 'available lessons') +
+              ' shuru kar sakte hain.'
+          )
+        );
+
+        const actions = el('div', 'soon-actions');
+        if (firstLive) {
+          const goLive = el('button', 'btn btn-blue', 'Watch ' + firstLive.name + ' Part 1 →');
+          goLive.type = 'button';
+          goLive.addEventListener('click', () => navigateTo(firstLive.id));
+          actions.appendChild(goLive);
+        }
+        const askWa = el('a', 'btn btn-outline', 'Ask Update on WhatsApp');
+        askWa.href = buildWaUrl('Hello DB 360 Team, when will the ' + mod.name + ' module be live in my ' + COURSE_CONFIG.tierLabel + ' portal?');
+        askWa.target = '_blank';
+        askWa.rel = 'noopener noreferrer';
+        actions.appendChild(askWa);
+        hero.appendChild(actions);
+        frag.appendChild(hero);
+
+        // Planned Lesson Roadmap
+        const rmHead = el('div', 'section-head');
+        const rmLeft = el('div');
+        rmLeft.appendChild(el('span', 'pill', 'Upcoming Syllabus'));
+        rmLeft.appendChild(el('h2', '', 'Planned ' + mod.name + ' Lessons'));
+        rmHead.appendChild(rmLeft);
+        frag.appendChild(rmHead);
+
+        const rmGrid = el('section', 'roadmap-grid');
+        mod.lessons.forEach((l) => {
+          const card = el('article', 'titanium-card roadmap-card');
+          const left = el('div');
+          left.appendChild(el('span', 'part-label', l.partLabel));
+          left.appendChild(el('h3', '', l.title));
+          left.appendChild(el('p', '', l.note || 'Will unlock here soon.'));
+          card.appendChild(left);
+          card.appendChild(el('span', 'part-status status-soon', 'Soon'));
+          rmGrid.appendChild(card);
+        });
+        frag.appendChild(rmGrid);
+
+        mainContainer.appendChild(frag);
+      }
+
+      function closeMobileDrawer() {
+        mobileDrawer.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+
+      function navigateTo(pageId) {
+        activePage = pageId;
+        closeMobileDrawer();
+        // Clearing mainContainer also destroys any active YouTube iframe so audio stops cleanly.
+        mainContainer.textContent = '';
+
+        if (pageId === 'home') {
+          crumbActive.textContent = 'Overview';
+          backOverviewBtn.classList.add('hidden');
+          renderOverview();
+        } else {
+          const mod = processedModules.find((m) => m.id === pageId) || processedModules[0];
+          activePage = mod.id;
+          crumbActive.textContent = mod.name;
+          backOverviewBtn.classList.remove('hidden');
+          if (mod.isLive) renderLiveModule(mod);
+          else renderComingSoonModule(mod);
+        }
+
+        renderNavigation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function unlockPortal() {
+        lockGate.classList.add('hidden');
+        courseApp.classList.remove('hidden');
+        navigateTo('home');
+      }
+
+      function lockPortal() {
+        try {
+          sessionStorage.removeItem(COURSE_CONFIG.storageKey);
+        } catch {}
+        mainContainer.textContent = '';
+        pwInput.value = '';
+        lockError.classList.add('hidden');
+        closeMobileDrawer();
+        courseApp.classList.add('hidden');
+        lockGate.classList.remove('hidden');
+      }
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => navigateTo('home'));
+      backOverviewBtn.addEventListener('click', () => navigateTo('home'));
+      document.getElementById('lockOutBtn').addEventListener('click', lockPortal);
+      document.getElementById('lockOutMobileBtn').addEventListener('click', lockPortal);
+
+      menuToggle.addEventListener('click', () => {
+        const isHidden = mobileDrawer.classList.contains('hidden');
+        if (isHidden) {
+          mobileDrawer.classList.remove('hidden');
+          menuToggle.setAttribute('aria-expanded', 'true');
+          menuToggle.textContent = '✕';
+        } else {
+          closeMobileDrawer();
+        }
+      });
+
+      togglePwBtn.addEventListener('click', () => {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        togglePwBtn.textContent = isHidden ? 'Hide' : 'Show';
+      });
+
+      lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        lockError.classList.add('hidden');
+
+        if (checkPassword(pwInput.value)) {
+          failedAttempts = 0;
+          try {
+            sessionStorage.setItem(COURSE_CONFIG.storageKey, '1');
+          } catch {}
+          unlockPortal();
+          return;
+        }
+
+        failedAttempts += 1;
+        lockError.textContent = 'Incorrect password. Please check and try again.';
+        lockError.classList.remove('hidden');
+        unlockBtn.disabled = true;
+
+        const delayMs = failedAttempts >= 5 ? 3000 : 500;
+        window.setTimeout(() => {
+          unlockBtn.disabled = false;
+        }, delayMs);
+      });
+
+      // Keep unlocked during refresh in the same tab; new tab asks password again.
+      let alreadyUnlocked = false;
+      try {
+        alreadyUnlocked = sessionStorage.getItem(COURSE_CONFIG.storageKey) === '1';
+      } catch {}
+
+      if (alreadyUnlocked) {
+        unlockPortal();
+      }
+    </script>
+  </body>
+</html>

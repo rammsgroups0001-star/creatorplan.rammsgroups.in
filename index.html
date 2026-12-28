@@ -2444,6 +2444,23 @@
       if (alreadyUnlocked) {
         unlockPortal();
       }
+        </script>
+    <script>
+      document.querySelectorAll('svg[viewBox="0 0 64 64"]').forEach((svg) => {
+        const img = document.createElement('img');
+        img.onerror = () => img.remove();
+        img.src = './db360-logo.png';
+        img.alt = 'DB 360 Logo';
+        img.style.height = (svg.getAttribute('height') || 38) + 'px';
+        img.style.width = 'auto';
+        img.style.maxWidth = '140px';
+        img.style.objectFit = 'contain';
+        img.style.display = 'block';
+        img.style.flexShrink = '0';
+        img.style.borderRadius = '10px';
+        img.style.background = '#ffffff';
+        svg.replaceWith(img);
+      });
     </script>
   </body>
 </html>
